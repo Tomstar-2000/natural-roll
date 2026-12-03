@@ -682,7 +682,8 @@ export class DSNPatcher {
                         !!DiceInteractionManager._companionWindowActive
                     );
 
-                    if (rollingUserId === game.user.id && (isAlreadyRendered || rollCompleted || isRecentCompletedRollMatch || isCompanionRollInTransactionWindow)) {
+                    const isLocalReshowOfCompletedRoll = !messageID && rollCompleted;
+                    if (isLocalReshowOfCompletedRoll || (rollingUserId === game.user.id && (isAlreadyRendered || rollCompleted || isRecentCompletedRollMatch || isCompanionRollInTransactionWindow))) {
                         log(`Bypassing duplicate showForRoll for rolling user: roll already completed or companion roll.`);
                         if (game.dice3d?._currentLocalRoll === roll) {
                             game.dice3d._currentLocalRoll = null;

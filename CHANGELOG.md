@@ -2,7 +2,9 @@
 
 All notable changes to the **Natural Roll** module will be documented in this file.
 
-## [1.6.0] - 2026-10-24
+## [1.6.0] - 2026-12-03
+
+**Verified up to Foundry 14.371**
 
 ### Added
 
