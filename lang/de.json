@@ -24,5 +24,10 @@
   "NATURAL_ROLL.Settings.MagicalEffectStyle.Choices.Smoke": "Magischer Rauch",
   "NATURAL_ROLL.Settings.MagicalEffectStyle.Choices.Lightning": "Blitzeinschlag",
   "NATURAL_ROLL.Settings.MagicalEffectStyle.Choices.Portal": "Dimensionales Portal",
-  "NATURAL_ROLL.Warnings.DsnRequired": "Natürliches Würfeln erfordert, dass das Modul 'Dice So Nice!' installiert und aktiv ist."
+  "NATURAL_ROLL.Warnings.DsnRequired": "Natürliches Würfeln erfordert, dass das Modul 'Dice So Nice!' installiert und aktiv ist.",
+  "NATURAL_ROLL.Warnings.DsnInteractiveThrowsOn": "Natural Roll: Die 'Interaktiven Würfelwürfe' von Dice So Nice sind in dieser Welt standardmäßig aktiv. Natural Roll lässt Spieler ihre Würfel bereits selbst werfen und übernimmt das Ergebnis dieses Wurfs, sodass ein Wurf danach auf einen zweiten, interaktiven Wurf warten kann. Stelle 'Interaktive Würfelwürfe' in den GM-Einstellungen von Dice So Nice auf 'Deaktiviert'.",
+  "NATURAL_ROLL.Warnings.DsnInteractiveThrowsAllowed": "Natural Roll: Die 'Interaktiven Würfelwürfe' von Dice So Nice sind in dieser Welt erlaubt. Schaltet ein Spieler sie ein oder fordert ein Spielsystem einen an, wartet ein Wurf auf einen zweiten, interaktiven Wurf, nachdem Natural Roll das Ergebnis bereits aus dem Wurf übernommen hat. Stelle 'Interaktive Würfelwürfe' in den GM-Einstellungen von Dice So Nice auf 'Deaktiviert'.",
+  "NATURAL_ROLL.Warnings.DsnInteractiveThrowsUser": "Natural Roll: Deine Dice So Nice-Einstellung 'Interaktive Würfe' lässt deine Würfe auf einen zweiten, interaktiven Wurf warten, nachdem Natural Roll das Ergebnis bereits aus deinem Wurf übernommen hat. Stelle 'Interaktive Würfe' in deinen Dice So Nice-Einstellungen auf 'Nie'.",
+  "NATURAL_ROLL.Warnings.DsnPhysicsResults": "Natural Roll: Deine Würfelkonfiguration gibt {dice} an '3D Dice (Dice So Nice!)', sodass Dice So Nice diese Ergebnisse mit einem verborgenen Physikwurf bestimmt, den Natural Roll anschließend durch deinen Wurf ersetzt. Setze sie unter Einstellungen konfigurieren > Kern > Würfelkonfiguration auf die Standardmethode zurück.",
+  "NATURAL_ROLL.Warnings.DsnPhysicsResultsOtherDice": "alle anderen Würfel"
 }

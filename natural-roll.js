@@ -2,6 +2,7 @@ import { DSNPatcher } from "./src/DSNPatcher.js";
 import { DiceInteractionManager } from "./src/DiceInteractionManager.js";
 import { RECORDING_OPTION } from "./src/RecordedThrows.js";
 import { ReplayManager } from "./src/ReplayManager.js";
+import { checkDsnConflicts } from "./src/DsnConflictCheck.js";
 
 console.log("%cNatural Roll %c| Script file parsed and running!", "color: #00ffaa; font-weight: bold; background: #222; padding: 2px 4px; border-radius: 3px;", "color: inherit;");
 
@@ -184,6 +185,12 @@ const initReady = () => {
     console.log("Natural Roll | Hooks.once('ready') callback running.");
     if (!game.modules.get("dice-so-nice")?.active) {
         ui.notifications.warn(game.i18n.localize("NATURAL_ROLL.Warnings.DsnRequired"));
+    }
+
+    try {
+        checkDsnConflicts();
+    } catch (e) {
+        console.error("Natural Roll | Failed to check Dice So Nice settings:", e);
     }
 
     if (!game.user?.isGM) {

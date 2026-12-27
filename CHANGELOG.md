@@ -4,6 +4,12 @@ All notable changes to the **Natural Roll** module will be documented in this fi
 
 ## [1.6.1] - 2026-12-27
 
+### Added
+
+- **Dice So Nice 7 Conflict Warnings**: When the world loads, Natural Roll warns about Dice So Nice 7 features that double up with it. Older Dice So Nice versions don't have these features, so nothing is checked there.
+  - **Interactive dice throws**: the GM is warned when the world allows them and Dice So Nice can run them, since a roll can then wait for a second throw after Natural Roll has taken the result from the player's. A player is warned if their own Dice So Nice settings make every roll wait for one.
+  - **Physics results**: a user is warned when their Dice Configuration sends dice to '3D Dice (Dice So Nice!)', since Dice So Nice then decides those results with a hidden physics roll that Natural Roll replaces with the player's throw.
+
 ### Fixed
 
 - **Dice So Nice 7 Compatibility**: Dice are shown and held again on Dice So Nice 7, which changed internals Natural Roll relies on. Older Dice So Nice versions behave as before.

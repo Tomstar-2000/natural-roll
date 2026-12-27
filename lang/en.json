@@ -24,5 +24,10 @@
   "NATURAL_ROLL.Settings.MagicalEffectStyle.Choices.Smoke": "Magical Smoke",
   "NATURAL_ROLL.Settings.MagicalEffectStyle.Choices.Lightning": "Lightning Strike",
   "NATURAL_ROLL.Settings.MagicalEffectStyle.Choices.Portal": "Dimensional Portal",
-  "NATURAL_ROLL.Warnings.DsnRequired": "Natural Roll requires the 'Dice So Nice!' module to be installed and active."
+  "NATURAL_ROLL.Warnings.DsnRequired": "Natural Roll requires the 'Dice So Nice!' module to be installed and active.",
+  "NATURAL_ROLL.Warnings.DsnInteractiveThrowsOn": "Natural Roll: Dice So Nice's 'Interactive dice throws' are on by default in this world. Natural Roll already has players throw their dice and takes the result from that throw, so a roll can then wait for a second, interactive throw. Set 'Interactive dice throws' to 'Disabled' in Dice So Nice's GM settings.",
+  "NATURAL_ROLL.Warnings.DsnInteractiveThrowsAllowed": "Natural Roll: Dice So Nice's 'Interactive dice throws' are allowed in this world. A player who turns them on, or a game system that asks for one, makes a roll wait for a second, interactive throw after Natural Roll has taken the result from their throw. Set 'Interactive dice throws' to 'Disabled' in Dice So Nice's GM settings.",
+  "NATURAL_ROLL.Warnings.DsnInteractiveThrowsUser": "Natural Roll: your Dice So Nice 'Interactive throws' setting makes your rolls wait for a second, interactive throw after Natural Roll has taken the result from your throw. Set 'Interactive throws' to 'Never' in your Dice So Nice settings.",
+  "NATURAL_ROLL.Warnings.DsnPhysicsResults": "Natural Roll: your Dice Configuration sends {dice} to '3D Dice (Dice So Nice!)', so Dice So Nice decides those results with a hidden physics roll that Natural Roll then replaces with your throw. Set them back to the default method in Configure Settings > Core > Dice Configuration.",
+  "NATURAL_ROLL.Warnings.DsnPhysicsResultsOtherDice": "all other dice"
 }

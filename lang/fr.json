@@ -24,5 +24,10 @@
   "NATURAL_ROLL.Settings.MagicalEffectStyle.Choices.Smoke": "Fumée Magique",
   "NATURAL_ROLL.Settings.MagicalEffectStyle.Choices.Lightning": "Coup de foudre / Éclair",
   "NATURAL_ROLL.Settings.MagicalEffectStyle.Choices.Portal": "Portail Dimensionnel",
-  "NATURAL_ROLL.Warnings.DsnRequired": "Natural Roll nécessite l'installation et l'activation du module 'Dice So Nice!'."
+  "NATURAL_ROLL.Warnings.DsnRequired": "Natural Roll nécessite l'installation et l'activation du module 'Dice So Nice!'.",
+  "NATURAL_ROLL.Warnings.DsnInteractiveThrowsOn": "Natural Roll : les 'Lancers de dés interactifs' de Dice So Nice sont activés par défaut dans ce monde. Natural Roll fait déjà lancer leurs dés aux joueurs et prend le résultat de ce lancer, donc un jet peut ensuite attendre un second lancer interactif. Réglez 'Lancers de dés interactifs' sur 'Désactivé' dans les paramètres MJ de Dice So Nice.",
+  "NATURAL_ROLL.Warnings.DsnInteractiveThrowsAllowed": "Natural Roll : les 'Lancers de dés interactifs' de Dice So Nice sont autorisés dans ce monde. Si un joueur les active, ou si un système de jeu en demande un, le jet attend un second lancer interactif après que Natural Roll a pris le résultat de son lancer. Réglez 'Lancers de dés interactifs' sur 'Désactivé' dans les paramètres MJ de Dice So Nice.",
+  "NATURAL_ROLL.Warnings.DsnInteractiveThrowsUser": "Natural Roll : votre réglage Dice So Nice 'Lancés interactifs' fait attendre à vos jets un second lancer interactif après que Natural Roll a pris le résultat de votre lancer. Réglez 'Lancés interactifs' sur 'Jamais' dans vos paramètres Dice So Nice.",
+  "NATURAL_ROLL.Warnings.DsnPhysicsResults": "Natural Roll : votre configuration des dés envoie {dice} vers '3D Dice (Dice So Nice!)', donc Dice So Nice décide de ces résultats par un jet physique caché que Natural Roll remplace ensuite par votre lancer. Remettez-les sur la méthode par défaut dans Configurer les paramètres > Cœur > Configuration des dés.",
+  "NATURAL_ROLL.Warnings.DsnPhysicsResultsOtherDice": "tous les autres dés"
 }
