@@ -33,6 +33,76 @@ export function setEngineRunning(engine, value) {
     }
 }
 
+// Dice So Nice 7 changed getVectors(notation, vector, boost, dist) to getVectors(notation, launch), where launch is
+// { from, direction, strength }. This argument satisfies both: older versions read x/y, 7+ reads from/direction/strength.
+// The vectors it yields are overwritten before the dice are held, so only their validity matters.
+const NEUTRAL_THROW_ARG = Object.freeze({
+    x: 0,
+    y: 0,
+    from: null,
+    direction: Object.freeze({ x: 0, y: 1 }),
+    strength: 1
+});
+
+export function computeThrowVectors(throwEngine, notation) {
+    throwEngine.getVectors(notation, NEUTRAL_THROW_ARG, 0, 1);
+}
+
+// Collision data from the physics worker's simulateThrow, in whichever format this Dice So Nice speaks:
+// 7+ returns `hits`, a list of { step, kind, strength, position, sound: { source, sounds, strength } };
+// older versions return `detectedCollides`, an array indexed by step of [source, type, material, strength].
+export function getCollisionData(simResult) {
+    return simResult?.hits ?? simResult?.detectedCollides;
+}
+
+function isHitEventList(collisions) {
+    return Array.isArray(collisions) && collisions.some(c => c && typeof c === "object" && !Array.isArray(c) && "step" in c);
+}
+
+// Converts collision data from either format to Dice So Nice 7's hit events. A replay drops each hit's
+// contact point and dice ids, which name the thrower's bodies and meshes, so the hits only make sound here.
+export function toHitEvents(collisions) {
+    if (!collisions) return [];
+    if (isHitEventList(collisions)) {
+        return collisions
+            .filter(hit => hit?.sound)
+            .map(hit => ({ step: hit.step, kind: hit.kind, strength: hit.strength, position: null, sound: { ...hit.sound, position: null } }));
+    }
+    const hits = [];
+    collisions.forEach((entry, step) => {
+        if (!Array.isArray(entry)) return;
+        const [source, , material, strength] = entry;
+        const kind = source === "dice" ? "dice" : "table";
+        hits.push({ step, kind, strength, position: null, sound: { source: kind, sounds: kind === "dice" ? material : null, strength } });
+    });
+    return hits;
+}
+
+// Turns the worker's collision data into the engine's per-step sound table, as Dice So Nice's own play() does.
+export function generateCollisionSounds(throwEngine, simResult) {
+    const collisions = getCollisionData(simResult);
+    const soundManager = throwEngine?.soundManager;
+    if (!soundManager?.generateCollisionSounds) return collisions;
+    return soundManager.generateCollisionSounds(collisions ?? []);
+}
+
+// Dice So Nice 7's play() resets per-throw playback state that its loop reads; a Natural Roll throw skips play(),
+// so reset it here, or a previous throw's hits and deadline would carry over. Older versions have none of it.
+export function resetThrowPlaybackState(throwEngine) {
+    if (!throwEngine) return;
+    if ("replayHits" in throwEngine) throwEngine.replayHits = [];
+    if ("hitCursor" in throwEngine) throwEngine.hitCursor = 0;
+    if ("meshById" in throwEngine) throwEngine.meshById = null;
+    if ("playbackStaleAt" in throwEngine) throwEngine.playbackStaleAt = Infinity;
+    if ("throwDice" in throwEngine) {
+        throwEngine.throwDice = new Set(throwEngine.diceList || []);
+        const peersOf = throwEngine.constructor?.peersOf;
+        if ("peers" in throwEngine && typeof peersOf === "function") {
+            try { throwEngine.peers = peersOf.call(throwEngine.constructor, throwEngine.throwDice); } catch (e) {}
+        }
+    }
+}
+
 const DEFAULT_ITERATIONS = 150;
 
 export const LANDING_GRACE_MS = 1500;

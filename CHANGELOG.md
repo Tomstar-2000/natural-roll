@@ -2,6 +2,15 @@
 
 All notable changes to the **Natural Roll** module will be documented in this file.
 
+## [1.6.1] - 2026-12-27
+
+### Fixed
+
+- **Dice So Nice 7 Compatibility**: Dice are shown and held again on Dice So Nice 7, which changed internals Natural Roll relies on. Older Dice So Nice versions behave as before.
+  - Holding the dice no longer fails before they spawn: DSN 7 takes a launch (`from`, `direction`, `strength`) when setting up a throw, instead of a vector.
+  - Releasing the dice no longer freezes the roll: DSN 7 reports collisions as hit events (`hits`) instead of a per-step `detectedCollides` table. Replays and recorded throws are converted to that format, so they play their sounds on DSN 7 too.
+  - A Natural Roll throw now resets DSN 7's per-throw playback state, so a previous throw's hits or fast-forward deadline can't carry over into it.
+
 ## [1.6.0] - 2026-12-03
 
 **Verified up to Foundry 14.371**

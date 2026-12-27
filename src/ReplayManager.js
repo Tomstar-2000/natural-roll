@@ -1,7 +1,7 @@
 import { log, error } from "./utils.js";
 import { ParticleManager } from "./ParticleManager.js";
 import { RECORDING_OPTION } from "./RecordedThrows.js";
-import { getCanvasElement, getThrowEngine, setEngineRunning, getPlaybackDurationMs, LANDING_GRACE_MS, getDieScreenFraction, screenFractionToClient } from "./DSNUtils.js";
+import { getCanvasElement, getThrowEngine, setEngineRunning, getPlaybackDurationMs, LANDING_GRACE_MS, getDieScreenFraction, screenFractionToClient, toHitEvents } from "./DSNUtils.js";
 
 const REPLAY_SAFETY_TIMEOUT_MS = 15000;
 
@@ -451,6 +451,7 @@ export class ReplayManager {
                     quaternionsBuffers,
                     positionsBuffers,
                     detectedCollides: replayPayload.detectedCollides,
+                    hits: toHitEvents(replayPayload.detectedCollides),
                     iterationsNeeded: replayPayload.iterationsNeeded,
                     faceValues: faceValues,
                     deads,

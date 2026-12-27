@@ -17,7 +17,11 @@ import {
     stopDSNTicker,
     getPlaybackDurationMs,
     LANDING_GRACE_MS,
-    getDieScreenFraction
+    getDieScreenFraction,
+    computeThrowVectors,
+    getCollisionData,
+    generateCollisionSounds,
+    resetThrowPlaybackState
 } from "./DSNUtils.js";
 
 const HOLD_WATCHDOG_MS = 15000;
@@ -426,7 +430,7 @@ export class DiceInteractionManager {
 
         if (throws && throws.length > 0) {
             for (const notation of throws) {
-                throwEngine.getVectors(notation, { x: 0, y: 0 }, 0, 1);
+                computeThrowVectors(throwEngine, notation);
                 countNewDice += notation.dice.length;
             }
 
@@ -990,7 +994,7 @@ export class DiceInteractionManager {
                     return;
                 }
 
-                const { ids, quaternionsBuffers, positionsBuffers, detectedCollides, iterationsNeeded } = simResult;
+                const { ids, quaternionsBuffers, positionsBuffers, iterationsNeeded } = simResult;
                 const quaternions = quaternionsBuffers.map(buffer => new Float32Array(buffer));
                 const positions = positionsBuffers.map(buffer => new Float32Array(buffer));
 
@@ -1125,7 +1129,8 @@ export class DiceInteractionManager {
                     }
                 }
 
-                throwEngine.detectedCollides = throwEngine.soundManager?.generateCollisionSounds ? throwEngine.soundManager.generateCollisionSounds(detectedCollides) : detectedCollides;
+                throwEngine.detectedCollides = generateCollisionSounds(throwEngine, simResult);
+                resetThrowPlaybackState(throwEngine);
                 throwEngine.iteration = 0;
                 resolveRollWhenLanded(roll, iterationsNeeded);
                 throwEngine.throws = throws;
@@ -1203,7 +1208,7 @@ export class DiceInteractionManager {
                     return;
                 }
 
-                const { ids, quaternionsBuffers, positionsBuffers, detectedCollides, iterationsNeeded } = simResult;
+                const { ids, quaternionsBuffers, positionsBuffers, iterationsNeeded } = simResult;
                 const quaternions = quaternionsBuffers.map(buffer => new Float32Array(buffer));
                 const positions = positionsBuffers.map(buffer => new Float32Array(buffer));
 
@@ -1248,7 +1253,8 @@ export class DiceInteractionManager {
                     }
                 }
 
-                throwEngine.detectedCollides = throwEngine.soundManager?.generateCollisionSounds ? throwEngine.soundManager.generateCollisionSounds(detectedCollides) : detectedCollides;
+                throwEngine.detectedCollides = generateCollisionSounds(throwEngine, simResult);
+                resetThrowPlaybackState(throwEngine);
                 throwEngine.iteration = 0;
                 resolveRollWhenLanded(roll, iterationsNeeded);
                 throwEngine.throws = throws;
@@ -1395,7 +1401,8 @@ export class DiceInteractionManager {
         const throwEngine = engine?.throwEngine || engine;
 
         try {
-            const { ids, quaternionsBuffers, positionsBuffers, detectedCollides, iterationsNeeded, faceValues, deads, finalQuaternions } = simResult;
+            const { ids, quaternionsBuffers, positionsBuffers, iterationsNeeded, faceValues, deads, finalQuaternions } = simResult;
+            const detectedCollides = getCollisionData(simResult);
 
             const localDiceList = [...(throwEngine.diceList || []), ...(throwEngine.deadDiceList || [])];
 
